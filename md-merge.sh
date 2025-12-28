@@ -7,13 +7,11 @@ if [ -z "$target_dir" ] || [ ! -d "$target_dir" ]; then
     exit 1
 fi
 
-# 1. สร้าง Timestamp
 timestamp=$(date +"%Y%m%d_%H%M%S")
 
 script_dir="$(cd "$(dirname "$0")" && pwd)"
 folder_name=$(basename "$(cd "$target_dir" && pwd)")
 
-# 2. กำหนดชื่อไฟล์ให้มี Timestamp
 output_file="$script_dir/${folder_name}_${timestamp}.md"
 
 rm -f "$output_file"
